@@ -6,7 +6,7 @@ ScenarioForge is an Atlassian Forge app for Jira, with optional Confluence. It f
 
 > **Experimental beta.** This repository is a public snapshot of the source deployed as the Codegeist production build (major version 3). Rehearsal outcomes are **modelled by fixed rules, not observed** in real outages. All demo data is synthetic and labelled `[DEMO]`. This is not production-ready software.
 
-Demo video: `<YouTube link>` · Devpost: `<Devpost link>` · Judges' guide: [docs/submission/JUDGES_INSTALLATION_GUIDE.md](docs/submission/JUDGES_INSTALLATION_GUIDE.md)
+Demo video: [youtu.be/0Nqnoc0kQeY](https://youtu.be/0Nqnoc0kQeY) · Devpost: `<Devpost link>` · Judges' guide: [docs/submission/JUDGES_INSTALLATION_GUIDE.md](docs/submission/JUDGES_INSTALLATION_GUIDE.md)
 
 ![ScenarioForge product illustration: a Jira change connected to its Confluence runbook, people and teams, a readiness verdict, a rehearsal timeline and an evidence passport](docs/assets/scenarioforge-overview.png)
 
