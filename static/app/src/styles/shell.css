@@ -1,0 +1,399 @@
+/* Hallmark · shape: app screen · posture: restrained · part of app.css (shell): the full stamp and critique head app.css */
+/* ---------- Shell ----------
+ * Desktop: a sidebar (248px) the user can collapse to a 64px icon rail; on
+ * narrow desktops (60 to 80rem) the rail is the default. Under 60rem: an app
+ * bar with a menu button and a modal drawer.
+ *
+ * Height: Forge auto-sizes Custom UI iframes to their content unless the module
+ * sets viewportSize (global:fullPage has none), and a host may also give the
+ * frame a fixed height. So nothing here depends on a vh height: the sidebar is
+ * sticky and capped at the frame's height. In a fixed-height frame it stays put
+ * while the page scrolls, its nav scrolls inside it and the footer stays in
+ * view; in a content-sized frame it sits at the top, footer right under the
+ * nav, and adds no height of its own (no resize loop). */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  align-items: start;
+  background: var(--sf-surface);
+}
+.shell[data-rail='true'] {
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+.topbar {
+  display: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--sf-text);
+  font-weight: 600;
+  font-size: var(--text-md);
+}
+.brand-mark {
+  flex: none;
+}
+.brand-mark-ground {
+  fill: var(--sf-accent-bold);
+}
+.brand-mark-stroke {
+  fill: none;
+  stroke: var(--sf-accent-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar {
+  position: sticky;
+  /* Sticky in its own column; the app bar (under 60rem) and the rehearsal bar never share it. */
+  inset-block-start: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: var(--space-md) var(--space-sm) var(--space-md);
+  background: var(--sf-surface-sunken);
+  border-right: var(--rule-hair) solid var(--sf-border);
+}
+/* The grid row is as tall as the screen; the sunken column runs its full height behind the sticky sidebar. */
+.shell::before {
+  content: '';
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  background: var(--sf-surface-sunken);
+  border-right: var(--rule-hair) solid var(--sf-border);
+}
+.sidebar,
+.main {
+  grid-row: 1;
+}
+.sidebar {
+  grid-column: 1;
+}
+.main {
+  grid-column: 2;
+}
+.sidebar-head,
+.sidebar-foot {
+  flex: none;
+}
+/* Only the destinations scroll, so the head and footer are always reachable. */
+.sidebar-nav {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-height: var(--hit);
+}
+.brand-sidebar {
+  padding-inline: var(--space-xs);
+}
+.rail-toggle,
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--sf-text-subtle);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.rail-toggle:hover,
+.menu-toggle:hover {
+  background: var(--sf-surface-hover);
+  color: var(--sf-text);
+}
+.rail-toggle:active,
+.menu-toggle:active {
+  background: var(--sf-surface-pressed);
+}
+.rail-toggle:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--sf-focus);
+  outline-offset: -2px;
+  transition: none;
+}
+
+.nav-group {
+  display: grid;
+  gap: var(--space-3xs);
+}
+.nav-group-label {
+  padding: 0 var(--space-sm);
+  color: var(--sf-text-subtlest);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3xs);
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--control-h);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  color: var(--sf-text-subtle);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out);
+}
+.nav-icon {
+  display: inline-flex;
+  flex: none;
+}
+.nav-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nav-link:hover {
+  background: var(--sf-surface-hover);
+  color: var(--sf-text);
+  text-decoration: none;
+}
+.nav-link:active {
+  background: var(--sf-surface-pressed);
+}
+.nav-link[aria-current='page'] {
+  background: var(--sf-accent-subtle);
+  color: var(--sf-text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--sf-accent-bold);
+}
+.nav-link[aria-current='page'] .nav-icon {
+  color: var(--sf-accent-text);
+}
+.nav-link:focus-visible {
+  outline: 2px solid var(--sf-focus);
+  outline-offset: -2px;
+  transition: none;
+}
+.nav-upcoming {
+  margin-left: auto;
+  color: var(--sf-text-subtlest);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sidebar-foot {
+  position: relative;
+  display: grid;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--sf-border);
+}
+.theme-menu {
+  position: relative;
+  display: grid;
+}
+.theme-menu-button[aria-expanded='true'] {
+  background: var(--sf-surface-pressed);
+  color: var(--sf-text);
+}
+/* Opens beside the rail, over the content, anchored to the button's bottom edge. */
+.theme-menu-panel {
+  position: absolute;
+  left: calc(100% + var(--space-xs));
+  bottom: 0;
+  z-index: 4;
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--space-sm);
+  border-radius: var(--radius-control);
+  background: var(--sf-surface-raised, var(--sf-surface));
+  box-shadow: var(--sf-shadow-overlay);
+}
+.theme-menu-panel[hidden] {
+  display: none;
+}
+.theme-menu-panel .appearance-compact .appearance-legend {
+  padding-inline: 0;
+}
+.scrim[hidden] {
+  display: none;
+}
+
+/* The rail: icons only, names in the link's accessible name and title. */
+.shell[data-rail='true'] .sidebar {
+  padding-inline: var(--space-xs);
+  align-items: stretch;
+}
+.shell[data-rail='true'] .sidebar-head {
+  justify-content: center;
+}
+.shell[data-rail='true'] .sidebar-nav {
+  scrollbar-width: none;
+}
+.shell[data-rail='true'] .brand-sidebar,
+.shell[data-rail='true'] .nav-group-label,
+.shell[data-rail='true'] .nav-upcoming,
+.shell[data-rail='true'] .sidebar-foot > .appearance {
+  display: none;
+}
+.shell[data-rail='true'] .nav-link {
+  justify-content: center;
+  min-height: var(--hit);
+  padding-inline: 0;
+}
+.shell[data-rail='true'] .nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The content column: capped and centred, so wide screens grow the gutters, not the measure. */
+.main {
+  min-width: 0;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter) var(--space-2xl);
+  outline: none;
+}
+
+.preview-banner {
+  margin-bottom: var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--rule-hair) solid var(--sf-status-warning);
+  border-radius: var(--radius-control);
+  background: var(--sf-status-warning-bg);
+  color: var(--sf-status-warning);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --scroll-pad: calc(var(--topbar-h) + var(--space-md));
+    --app-bar-offset: var(--topbar-h);
+  }
+  .shell,
+  .shell[data-rail='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell::before {
+    content: none;
+  }
+  .main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 5;
+    grid-row: 1;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left))
+      max(var(--gutter), env(safe-area-inset-right));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: var(--topbar-h);
+    padding: 0 var(--gutter);
+    background: var(--sf-surface);
+    border-bottom: var(--rule-hair) solid var(--sf-border);
+  }
+  .menu-toggle {
+    padding: 0 var(--space-md) 0 var(--space-sm);
+    border: var(--rule-hair) solid var(--sf-border-bold);
+    color: var(--sf-text);
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+  /* The drawer: a modal panel under the app bar, always with full labels. */
+  .sidebar,
+  .shell[data-rail='true'] .sidebar {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    z-index: 5;
+    display: none;
+    width: min(20rem, 100%);
+    max-height: calc(100dvh - var(--topbar-h));
+    padding: var(--space-md) var(--space-md) max(var(--space-md), env(safe-area-inset-bottom))
+      max(var(--space-md), env(safe-area-inset-left));
+    border-right: var(--rule-hair) solid var(--sf-border);
+    box-shadow: var(--sf-shadow-overlay);
+  }
+  .scrim {
+    position: fixed;
+    inset: var(--topbar-h) 0 0;
+    z-index: 4;
+    background: var(--sf-blanket);
+  }
+  .theme-menu {
+    display: none;
+  }
+  .sidebar[data-open='true'],
+  .shell[data-rail='true'] .sidebar[data-open='true'] {
+    display: flex;
+  }
+  .sidebar-head {
+    display: none;
+  }
+  .shell[data-rail='true'] .nav-group-label,
+  .shell[data-rail='true'] .nav-upcoming {
+    display: revert;
+  }
+  .shell[data-rail='true'] .sidebar-foot > .appearance {
+    display: grid;
+  }
+  .shell[data-rail='true'] .nav-link {
+    justify-content: flex-start;
+    padding-inline: var(--space-sm);
+  }
+  .shell[data-rail='true'] .nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .nav-link {
+    min-height: var(--hit);
+    font-size: var(--text-md);
+  }
+  .main {
+    padding-top: var(--space-lg);
+  }
+}

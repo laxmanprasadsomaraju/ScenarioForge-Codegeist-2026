@@ -1,0 +1,61 @@
+/* Hallmark · shape: app screen · posture: restrained · part of the app styles (components/gate): the full stamp and critique head app.css */
+/* Recovery Readiness Gate: verdict, per-input evidence, uncertainty and actions. */
+.gate {
+  display: grid;
+  gap: var(--space-md);
+}
+.gate h3 {
+  margin: 0 0 var(--space-xs);
+}
+.gate-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.gate-verdict-label {
+  font-weight: 600;
+}
+.gate-list {
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+.gate-inputs {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gate-input {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--sf-border);
+}
+.gate-input > p {
+  margin: 0 0 var(--space-2xs);
+  overflow-wrap: anywhere;
+}
+.gate-input-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.gate-evidence {
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+.gate-evidence q {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--sf-text-subtle);
+}
+.gate-note {
+  color: var(--sf-text-subtle);
+}
+.gate-policy {
+  color: var(--sf-text-subtle);
+}
+.gate-policy span {
+  font-weight: 600;
+}

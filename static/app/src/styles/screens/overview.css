@@ -1,0 +1,413 @@
+/* Hallmark · shape: app screen · posture: restrained · part of app.css (screens/overview): the full stamp and critique head app.css */
+/* ---------- Command center ----------
+ * Summary and sources, the journey strip, the next-action band (the one
+ * place the brand tints the ground), session figures, then changes and activity. */
+.cc-summary {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+.cc-summary-line {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--sf-text);
+  max-width: 65ch;
+}
+.cc-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+}
+.cc-sources div {
+  display: flex;
+  gap: var(--space-2xs);
+}
+.cc-sources dt {
+  font-weight: 600;
+}
+.cc-sources dt::after {
+  content: ':';
+}
+.cc-sources dd {
+  margin: 0;
+}
+
+.journey {
+  list-style: none;
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-xs);
+}
+.journey-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2xs);
+  align-items: baseline;
+  padding-top: var(--space-xs);
+  border-top: 2px dashed var(--sf-border);
+  min-width: 0;
+  margin: 0;
+}
+.cc-next-list li,
+.cc-changes li,
+.activity-list li {
+  margin: 0;
+}
+.journey-step[data-active='true'] {
+  border-top: 2px solid var(--sf-accent-bold);
+}
+.journey-index {
+  color: var(--sf-text-subtlest);
+  font-size: var(--text-xs);
+}
+.journey-link {
+  justify-self: start;
+  min-width: 1.5rem;
+  min-height: var(--hit);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sf-accent-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.journey-link:hover {
+  color: var(--sf-text);
+}
+.journey-link:focus-visible {
+  outline: 2px solid var(--sf-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+.journey-status {
+  grid-column: 2;
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+  overflow-wrap: break-word;
+}
+
+.cc-next {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-band);
+  background: var(--sf-surface-command);
+  border: var(--rule-hair) solid var(--sf-accent-border);
+}
+.cc-next-main,
+.cc-next-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.cc-next-main > div:first-child,
+.cc-next-list li > div {
+  min-width: 0;
+  flex: 1 1 24rem;
+}
+.cc-next-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 650;
+  color: var(--sf-text);
+  overflow-wrap: break-word;
+}
+.cc-next-item {
+  margin: 0;
+  font-weight: 600;
+  color: var(--sf-text);
+  font-size: var(--text-sm);
+}
+.cc-next-reason {
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--sf-text-subtle);
+}
+.cc-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.cc-next-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-sm) 0 0;
+  border-top: var(--rule-hair) solid var(--sf-accent-border);
+  display: grid;
+  gap: var(--space-sm);
+}
+.cc-next-more {
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+}
+
+.cc-figures {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+.stat-grid {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.stat-tile {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border: var(--rule-hair) solid var(--sf-border);
+  border-radius: var(--radius-panel);
+  min-width: 0;
+}
+.stat-tile dd {
+  margin: 0;
+}
+.stat-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--sf-text);
+}
+.stat-value {
+  min-height: 2.25rem;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  color: var(--sf-text);
+}
+.stat-scope,
+.stat-note {
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+  overflow-wrap: break-word;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+.overview-side {
+  border-left: var(--rule-hair) solid var(--sf-border);
+  padding-left: var(--gap-columns);
+}
+/* Expanded sidebar on a narrow desktop: one column, so nothing collides. */
+@media (max-width: 80rem) {
+  .shell:not([data-rail='true']) .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell:not([data-rail='true']) .overview-side {
+    border-left: 0;
+    padding-left: 0;
+    border-top: var(--rule-hair) solid var(--sf-border);
+    padding-top: var(--space-lg);
+  }
+  .journey {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-sm);
+  }
+}
+.cc-changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cc-changes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--sf-border);
+}
+.cc-change-text {
+  display: grid;
+  gap: var(--space-3xs);
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+.cc-change-key {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+}
+.cc-change-summary {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--sf-text);
+  overflow-wrap: break-word;
+}
+.cc-change-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+}
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+.activity-list li {
+  display: grid;
+  gap: var(--space-3xs);
+}
+.activity-title {
+  font-weight: 600;
+  color: var(--sf-text);
+}
+.activity-result {
+  color: var(--sf-text-subtle);
+}
+.activity-when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--sf-text-subtlest);
+  font-size: var(--text-xs);
+}
+
+/* ---------- Settings ---------- */
+.settings-subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.settings-list {
+  margin: 0;
+  padding-left: var(--space-lg);
+  display: grid;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--sf-text);
+  max-width: 72ch;
+}
+
+/* ---------- How it works (dismissible first-run panel) ---------- */
+.how-it-works {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-panel);
+  background: var(--sf-surface-sunken);
+}
+.how-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.how-lead {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--sf-text-subtle);
+}
+.how-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-sm) var(--space-lg);
+  counter-reset: how;
+}
+.how-steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3xs);
+  font-size: var(--text-sm);
+  counter-increment: how;
+}
+.how-step-name {
+  font-weight: 600;
+  color: var(--sf-text);
+}
+.how-step-name::before {
+  content: counter(how) '. ';
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-accent-text);
+}
+.how-step-detail {
+  color: var(--sf-text-subtle);
+}
+.cc-demo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* ---------- Recovery overview ----------
+ * The path from change to history as numbered steps. A step without held
+ * state says "Not checked yet" in the subtle colour; nothing is estimated. */
+.recovery-path {
+  margin-bottom: var(--space-lg);
+}
+.recovery-steps {
+  list-style: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-sm);
+}
+.recovery-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: var(--space-2xs) var(--space-xs);
+  padding: var(--space-sm);
+  border: var(--rule-hair) solid var(--sf-border);
+  border-radius: var(--radius-panel);
+  min-width: 0;
+}
+.recovery-step > .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+.recovery-step-index {
+  font-size: var(--text-xs);
+  font-weight: 650;
+  color: var(--sf-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.recovery-step-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.recovery-step-status {
+  margin: 0;
+  color: var(--sf-text);
+  overflow-wrap: anywhere;
+}
+.recovery-step[data-known='false'] .recovery-step-status,
+.recovery-step-scope {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--sf-text-subtle);
+}

@@ -1,0 +1,5 @@
+# [DEMO] Synthetic identity-provider configuration after MC-62. Not used by any system.
+primary_idp: nimbusid
+fallback_idp: none
+failover_command: authctl failover --target nimbusid
+break_glass_mfa: required

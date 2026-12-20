@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScenarioForge</title>
+    <!-- No favicon file ships; an empty icon stops the browser requesting /favicon.ico (a 404). -->
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Rehearse recovery from the changes your team ships, inside Jira."
+    />
+    <!-- Paints the device's ground until the theme loads. Styles may be inline under
+         the app's CSP (styles: unsafe-inline); scripts may not, so no pre-paint script. -->
+    <style>
+      /* Hallmark · shape: app screen · posture: restrained · pre-paint ground only: the full stamp and critique head src/styles/app.css */
+      html,
+      body {
+        overflow-x: clip;
+      }
+      html {
+        background: Canvas;
+        color-scheme: light dark;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

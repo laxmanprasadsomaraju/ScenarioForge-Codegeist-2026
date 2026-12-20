@@ -1,0 +1,55 @@
+{
+  "_comment": "Allowlist for test/publicDocsPrivacy.test.ts. Keep it small. Add an entry only for a public or obviously synthetic value, never for a real identifier. deniedTokenSha256 may hold SHA-256 hashes ONLY of values with at least 100 bits of randomness (UUID installation ids): a hash of a word, a name, a short label, an e-mail local part or an 8-hex prefix can be brute-forced offline from this public file. Low-entropy private values go in the LOCAL untracked denylist instead (.privacy-denylist.local or the file named by SF_PRIVACY_DENYLIST), see docs/TESTING_STRATEGY.md.",
+  "emailDomains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "users.noreply.github.com",
+    "evil.com"
+  ],
+  "emailDomainSuffixes": [".example", ".invalid", ".test", ".localhost"],
+  "emailAddresses": ["noreply@anthropic.com", "pw@mcp.atlassian.com"],
+  "atlassianNetLabels": [
+    "example",
+    "other",
+    "x",
+    "a",
+    "site",
+    "your-site",
+    "yoursite",
+    "your-domain",
+    "my-site",
+    "demo",
+    "tenant"
+  ],
+  "atlassianComSubdomains": [
+    "sub.mcp",
+    "developer",
+    "community.developer",
+    "support",
+    "admin",
+    "id",
+    "go",
+    "jira",
+    "status",
+    "mcp",
+    "dac-static",
+    "teamwork-graph",
+    "www",
+    "api",
+    "marketplace",
+    "confluence",
+    "trust",
+    "ecosystem",
+    "bitbucket",
+    "community"
+  ],
+  "uuids": ["113a7a88-0d52-4161-b72e-791a83bd9355"],
+  "ignoredFiles": ["package-lock.json", "static/app/package-lock.json"],
+  "deniedTokenSha256": [
+    "4d6d0b6e0b1a3d9bad88f02ddb13f6f648af0810ccb496471b7d815b36b293f0",
+    "c354a111978200735244c468de1d0f3b476dc64bf49cac4d7c0337c8f64cf5e0",
+    "9467573a2a6ec5af7fe124b574358f9d5dd211fbaca7e020cc2e91d42e2dea5e",
+    "a72b8dae7b42be3af917a0d9049c3532f35673b7ba0b015863c2a5c193ea3d29"
+  ]
+}

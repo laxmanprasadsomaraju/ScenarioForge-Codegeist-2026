@@ -1,0 +1,25 @@
+/* Hallmark · shape: app screen · posture: restrained · part of the app styles (components/drift): the full stamp and critique head app.css */
+/* Recovery Drift Watch: list of recorded assumptions, one row each. */
+.drift-items {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+  padding: 0;
+  list-style: none;
+}
+.drift-item {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--sf-border);
+}
+.drift-item > p {
+  margin: 0 0 var(--space-2xs);
+  overflow-wrap: anywhere;
+}
+.drift-item q {
+  overflow-wrap: anywhere;
+}
+.drift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

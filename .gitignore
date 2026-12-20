@@ -1,0 +1,39 @@
+# Dependencies and build output
+node_modules/
+static/*/build/
+dist/
+coverage/
+
+# Forge local state
+/.forge/
+
+# Environment files and credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Hallmark local review artefacts (screenshots, preflight cache)
+.hallmark/
+static/app/.hallmark/
+
+# Local agent worktrees and Claude Code state
+.claude/
+
+# Local privacy denylist (private words for test/publicDocsPrivacy.test.ts)
+/.privacy-denylist.local
+
+# Demo seed local manifest (created ids)
+scripts/demo-seed/.state/

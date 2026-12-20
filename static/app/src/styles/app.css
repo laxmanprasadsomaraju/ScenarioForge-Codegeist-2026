@@ -1,0 +1,23 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: "every surface is read on the incident clock: changes, plans and rehearsals placed against recovery deadlines" · vibe: "precise operational rehearsal, calm under pressure"
+ * paper: Jira host surface (ADS --ds-surface) · accent: oklch(52% 0.13 50) forge copper · display: system sans · body: system sans · outlier: system mono for the clock and issue keys
+ * nav: sidebar (8 destinations) collapsing to a menu under 60rem · signature: the rehearsal time rail with objective deadlines cutting across it · states: loading, empty, filtered-empty, error, full, planned
+ * axes: light/grotesk-sans/chromatic-copper · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P and H, an app inside Jira must not out-shout Jira; the argument lives in the rail (deadlines as hard lines, never a score badge) and in refusing any readiness figure without evidence */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./shell.css');
+@import url('./components/page.css');
+@import url('./components/badges.css');
+@import url('./components/states.css');
+@import url('./components/forms.css');
+@import url('./components/buttons.css');
+@import url('./components/tables.css');
+@import url('./screens/overview.css');
+@import url('./screens/simulation.css');
+@import url('./screens/readiness.css');
+@import url('./screens/impact.css');
+@import url('./screens/responsive.css');
+@import url('./screens/remediation.css');
+@import url('./screens/history.css');
+@import url('./screens/report.css');
+@import url('./components/forced-colors.css');

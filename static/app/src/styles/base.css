@@ -1,0 +1,165 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scrollbar-color: var(--sf-text-subtlest) var(--sf-surface);
+  scroll-padding-top: var(--scroll-pad);
+}
+/* Before Jira's theme arrives, index.html paints the device's Canvas; once
+ * html carries a colour mode, the ground is the theme's surface. */
+html[data-color-mode] {
+  background: var(--sf-surface);
+}
+body {
+  margin: 0;
+  color: var(--sf-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--sf-accent-bold);
+}
+::selection {
+  background: color-mix(in oklab, var(--sf-accent-bold) 22%, transparent);
+  color: var(--sf-text);
+}
+/* The app root carries the ground, so a Light or Dark override (a subtree theme) fills the frame. */
+.app-root {
+  min-height: 100vh;
+  background: var(--sf-surface);
+  color: var(--sf-text);
+}
+:focus-visible {
+  outline: 2px solid var(--sf-focus);
+  outline-offset: 2px;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-synthesis: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+p:not([class]) {
+  max-width: 65ch;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+svg {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+.num,
+.figure,
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* First tab stop; hidden until focused so keyboard users can bypass the navigation (2.4.1). */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-start: var(--space-xs);
+  z-index: 20;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--sf-surface);
+  color: var(--sf-accent-text);
+  border: var(--rule-hair) solid var(--sf-border);
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  transform: translateY(-300%);
+}
+.skip-link:focus {
+  transform: none;
+}
+[data-slot] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    var(--sf-surface-hover, var(--sf-surface)),
+    var(--sf-surface-sunken, var(--sf-surface))
+  );
+}
+[data-slot] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+[data-slot]:has(> img) > :not(img):not([data-keep]) {
+  display: none !important;
+}
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion),
+  *:not(.keep-motion)::before,
+  *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

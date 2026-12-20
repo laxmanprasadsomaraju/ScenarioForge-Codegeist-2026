@@ -1,0 +1,70 @@
+/* Hallmark · shape: app screen · posture: restrained · part of app.css (screens/history): the full stamp and critique head app.css */
+/* ---------- History ---------- */
+.save-note {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--sf-text-subtle);
+}
+.save-note-not-saved {
+  color: var(--sf-status-warning);
+}
+.history-scenario,
+.history-source {
+  display: block;
+}
+.history-source {
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--sf-text-subtle);
+}
+.history-retests {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-retests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.history-status {
+  display: block;
+  font-size: var(--text-sm);
+}
+.history-unavailable {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: start;
+}
+.history-unavailable-title {
+  font-weight: 600;
+  color: var(--sf-status-danger);
+}
+.history-facts {
+  margin-bottom: var(--space-lg);
+}
+.session-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.session-id-value {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.session-id-status {
+  font-size: var(--text-sm);
+  color: var(--sf-status-success);
+}
+.session-id-help {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--sf-text-subtle);
+}

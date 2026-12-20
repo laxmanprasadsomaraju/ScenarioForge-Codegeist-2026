@@ -1,0 +1,16 @@
+# [DEMO] Records one deployment to the GitHub environment "testing" so GitHub for
+# Atlassian can send a testing-type deployment for MC-62. It deploys nothing.
+# Manual trigger only: it never runs on push.
+name: MC-62 demo deployment (testing)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+jobs:
+  deploy-testing:
+    runs-on: ubuntu-latest
+    environment: testing
+    steps:
+      - name: Simulated deployment (no target)
+        run: echo "MC-62 [DEMO] synthetic deployment to testing. Nothing is deployed."

@@ -1,0 +1,156 @@
+/*
+ * ScenarioForge design tokens, in two layers (docs/UI_REDESIGN_PHASE_A.md § 5).
+ *
+ * 1. Atlassian Design System tokens (--ds-*) are the single source of light
+ *    and dark truth for neutrals and status colours. Jira injects them
+ *    (view.theme.enable()); an explicit Light or Dark choice, or "Match
+ *    device" outside Jira, loads the bundled ADS theme onto the app root as a
+ *    subtree theme. The literal fallbacks are the refreshed ADS light values.
+ * 2. The semantic layer (--sf-*) names product roles. It aliases ADS and owns
+ *    only what ADS lacks: the copper brand ramp, the command band surface and
+ *    the data-origin set. Components read --sf-* only.
+ *
+ * Aliases are declared on :root and again on every subtree-themed element:
+ * a custom property that references another resolves where it is declared,
+ * so a subtree with its own --ds-* values needs its own copy of the aliases.
+ * Brand and origin values flip on data-color-mode, the same attribute ADS
+ * uses, wherever it is set (html in Jira, the app root for an override).
+ */
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.266rem;
+  --text-2xl: 1.424rem;
+  --text-3xl: 1.602rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --container: 1360px;
+  --gutter: 40px;
+  --gap-columns: 32px;
+  --sidebar: 248px;
+  --rail: 64px;
+  --topbar-h: 56px;
+  /* Height of the sticky app bar, so other sticky bars sit under it (0 on desktop). */
+  --app-bar-offset: 0px;
+  /* Room kept above a focused or scrolled-to element; grows when the app bar shows. */
+  --scroll-pad: var(--space-lg);
+  --control-h: 36px;
+  --hit: 44px;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+
+  --font-display:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-band: 12px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --tracking-display: -0.01em;
+}
+
+/* Semantic layer: ADS aliases. Re-declared on a subtree theme (see above). */
+:root,
+[data-subtree-theme] {
+  --sf-surface: var(--ds-surface, #fffdfb);
+  --sf-surface-sunken: var(--ds-surface-sunken, #f8f8f8);
+  --sf-surface-raised: var(--ds-surface-raised, #fffdfb);
+  --sf-surface-overlay: var(--ds-surface-overlay, #fffdfb);
+  --sf-surface-hover: var(--ds-background-neutral-subtle-hovered, #0515240f);
+  --sf-surface-pressed: var(--ds-background-neutral-subtle-pressed, #0b120e24);
+  --sf-text: var(--ds-text, #292a2e);
+  --sf-text-subtle: var(--ds-text-subtle, #505258);
+  --sf-text-subtlest: var(--ds-text-subtlest, #6b6e76);
+  --sf-border: var(--ds-border, #0b120e24);
+  --sf-border-bold: var(--ds-border-bold, #7d818a);
+  --sf-focus: var(--ds-border-focused, #4688ec);
+
+  /* Buttons: the ADS button roles, so native buttons match Jira's. */
+  --sf-action-primary: var(--ds-background-brand-bold, #1868db);
+  --sf-action-primary-hover: var(--ds-background-brand-bold-hovered, #1558bc);
+  --sf-action-primary-pressed: var(--ds-background-brand-bold-pressed, #144794);
+  --sf-action-primary-text: var(--ds-text-inverse, #fffdfb);
+  --sf-action-danger: var(--ds-background-danger-bold, #c9372c);
+  --sf-action-danger-hover: var(--ds-background-danger-bold-hovered, #ae2e24);
+  --sf-action-danger-pressed: var(--ds-background-danger-bold-pressed, #8c2b23);
+  --sf-action-neutral: var(--ds-background-neutral, #0515240f);
+  --sf-action-neutral-hover: var(--ds-background-neutral-hovered, #0b120e24);
+  --sf-action-neutral-pressed: var(--ds-background-neutral-pressed, #080f214a);
+  --sf-action-disabled: var(--ds-background-disabled, #17171708);
+  --sf-action-disabled-text: var(--ds-text-disabled, #080f214a);
+
+  --sf-status-success: var(--ds-text-success, #4c6b1f);
+  --sf-status-success-bg: var(--ds-background-success, #efffd6);
+  --sf-status-danger: var(--ds-text-danger, #ae2e24);
+  --sf-status-danger-bg: var(--ds-background-danger, #ffeceb);
+  --sf-status-warning: var(--ds-text-warning, #9e4c00);
+  --sf-status-warning-bg: var(--ds-background-warning, #fff5db);
+  --sf-status-info: var(--ds-text-information, #1558bc);
+  --sf-status-info-bg: var(--ds-background-information, #e9f2fe);
+  --sf-status-unknown: var(--ds-text-subtle, #505258);
+  --sf-status-unknown-bg: var(--ds-background-accent-gray-subtlest, #f0f1f2);
+  --sf-status-unknown-border: var(--ds-border-bold, #7d818a);
+
+  --sf-origin-live: var(--ds-text-information, #1558bc);
+  --sf-origin-live-bg: var(--ds-background-information, #e9f2fe);
+  --sf-origin-modelled: var(--ds-text-accent-teal, #206a83);
+  --sf-origin-modelled-bg: var(--ds-background-accent-teal-subtlest, #e7f9ff);
+  --sf-origin-synthetic: var(--ds-text-discovery, #803fa5);
+  --sf-origin-synthetic-bg: var(--ds-background-discovery, #f8eefe);
+  --sf-origin-session: var(--sf-text-subtle);
+  --sf-origin-session-bg: var(--sf-surface-sunken);
+
+  --sf-shadow-raised: var(
+    --ds-shadow-raised,
+    0 1px 1px rgb(30 31 33 / 0.25),
+    0 0 1px rgb(30 31 33 / 0.31)
+  );
+
+  --sf-shadow-overlay: var(
+    --ds-shadow-overlay,
+    0 8px 12px rgb(30 31 33 / 0.15),
+    0 0 1px rgb(30 31 33 / 0.31)
+  );
+  --sf-blanket: var(--ds-blanket, rgb(5 12 31 / 0.46));
+}
+
+/* Brand (forge copper) and the command band, dark. html[...] outranks :root, so order is free;
+ * the light block comes last so tools reading the file top-down see light values. */
+html[data-color-mode='dark'],
+[data-subtree-theme][data-color-mode='dark'] {
+  --sf-surface-command: oklch(23.5% 0.018 58);
+  --sf-accent-text: oklch(80% 0.115 60);
+  --sf-accent-bold: oklch(76% 0.14 58);
+  --sf-accent-ink: #1f1f21;
+  --sf-accent-subtle: oklch(31% 0.055 52);
+  --sf-accent-border: oklch(68% 0.14 55);
+}
+
+/* Brand (forge copper) and the command band: light. Identity and state, never a second primary. */
+:root,
+[data-subtree-theme][data-color-mode='light'] {
+  --sf-surface-command: oklch(97.5% 0.012 62);
+  --sf-accent-text: oklch(50% 0.13 48);
+  --sf-accent-bold: oklch(53% 0.145 48);
+  --sf-accent-ink: #ffffff;
+  --sf-accent-subtle: oklch(95.5% 0.03 62);
+  --sf-accent-border: oklch(62% 0.15 50);
+}

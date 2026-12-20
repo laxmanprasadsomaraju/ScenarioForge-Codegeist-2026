@@ -1,0 +1,4 @@
+# [DEMO] Synthetic identity-provider configuration. Not used by any system.
+primary_idp: nimbusid
+fallback_idp: legacyauth
+failover_command: authctl failover --target legacyauth

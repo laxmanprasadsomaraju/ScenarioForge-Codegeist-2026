@@ -1,0 +1,274 @@
+# VARIANT, NOT DEPLOYED, NOT THE ROOT MANIFEST. Reference: docs/lanes/MCP_READY.md
+# For a future isolated MCP test environment only (owner approval needed to create and
+# deploy it). Derived from manifests/unified-test.yml: identical except for ONE added
+# module, `rovo:mcp`, which lists the four existing GET actions as tools. Same app id,
+# same five read-only scopes, same three entities, no new action, function or egress.
+# External MCP exposure stays off until a site or org admin turns it on per installation.
+# Flags: SF_STORAGE=enabled, SF_AI=enabled (the action gate; see the lane doc), SF_CRISIS
+# optional; SF_TWG and SF_REMEDIATION_WRITE unset.
+modules:
+  global:fullPage:
+    - key: scenarioforge-global-full-page
+      title: ScenarioForge
+      resource: main
+      resolver:
+        function: resolver
+      routePrefix: scenarioforge
+  # ---------------------------------------------------------------------------
+  # release/judged-full (M10, NOT approved for deploy anywhere; review in
+  # docs/proposals/M10_RELEASE_REVIEW.md). Two read-only agents, four GET
+  # actions. AI stays OFF unless the Forge variable SF_AI=enabled is set.
+  # ---------------------------------------------------------------------------
+  rovo:agent:
+    - key: recovery-investigator
+      name: Recovery Investigator
+      description: Explains recovery readiness evidence for one Jira change, citing only the Jira and Confluence sources ScenarioForge returns. Read-only.
+      prompt: resource:agent-prompts;investigator.md
+      conversationStarters:
+        - What recovery risks does this change have?
+        - Which services does this change affect?
+      actions:
+        - find-recovery-risks
+        - get-service-readiness
+        - explain-readiness
+        - investigate-gaps
+        - get-evidence-passport
+    - key: exercise-facilitator
+      name: Exercise Facilitator
+      description: Briefs recovery rehearsals built from real findings and explains stored outcomes. Decisions are taken in the ScenarioForge app. Read-only.
+      prompt: resource:agent-prompts;facilitator.md
+      conversationStarters:
+        - Prepare a rehearsal for this change
+        - Explain the outcome of rehearsal <Session ID from ScenarioForge History>
+      actions:
+        - find-recovery-risks
+        - prepare-rehearsal
+        - explain-outcome
+        - compare-rehearsals
+  # Rovo MCP (Preview): one module per app, name at most 30 characters, tools are
+  # action keys (https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/).
+  rovo:mcp:
+    - key: scenarioforge-mcp
+      name: ScenarioForge Recovery
+      tools:
+        - find-recovery-risks
+        - get-service-readiness
+        - prepare-rehearsal
+        - explain-outcome
+        - explain-readiness
+        - investigate-gaps
+        - compare-rehearsals
+        - get-evidence-passport
+  action:
+    - key: find-recovery-risks
+      name: Find recovery risks
+      function: fn-find-recovery-risks
+      actionVerb: GET
+      description: Read-only. Returns recovery risks of one Jira change with evidence ids. Takes no session id and cannot explain a saved rehearsal; use explain-outcome for that.
+      inputs:
+        changeKey:
+          title: Change issue key
+          type: string
+          required: false
+          description: Jira issue key of the change, such as MC-62. Leave empty to use the issue in context.
+    - key: get-service-readiness
+      name: Get service readiness
+      function: fn-service-readiness
+      actionVerb: GET
+      description: Read-only. Returns the impact path from one Jira change to services and recovery runbooks, with evidence ids and unassessed links.
+      inputs:
+        changeKey:
+          title: Change issue key
+          type: string
+          required: false
+          description: Jira issue key of the change, such as MC-62. Leave empty to use the issue in context.
+    - key: prepare-rehearsal
+      name: Prepare rehearsal
+      function: fn-prepare-rehearsal
+      actionVerb: GET
+      description: Read-only preview of a rehearsal briefing for one find-recovery-risks finding. Takes no session id and cannot explain a saved rehearsal; use explain-outcome. Nothing is stored.
+      inputs:
+        changeKey:
+          title: Change issue key
+          type: string
+          required: true
+          description: Jira issue key of the change, such as MC-62.
+        findingId:
+          title: Finding id
+          type: string
+          required: true
+          description: A finding id returned by find-recovery-risks for the same change.
+        restoreTargetMinutes:
+          title: Restore target (minutes)
+          type: integer
+          required: true
+          description: Restore target in whole minutes, 5 to 1440. Ask the user; never assume.
+        notifyTargetMinutes:
+          title: Notify target (minutes)
+          type: integer
+          required: false
+          description: Optional notification target in whole minutes, 1 to 240.
+        twinPresetId:
+          title: Twin preset id
+          type: string
+          required: false
+          description: Optional twin preset id from ScenarioForge. Leave empty for none; it is reported, not applied, until twin presets ship.
+    - key: explain-outcome
+      name: Explain outcome
+      function: fn-explain-outcome
+      actionVerb: GET
+      description: Read-only. The ONLY action for saved rehearsals. Takes the Session ID shown in ScenarioForge History (a UUID) and returns that stored outcome. Use for any rehearsal or session id, or to explain or debrief a saved rehearsal.
+      inputs:
+        sessionId:
+          title: Rehearsal session id
+          type: string
+          required: true
+          description: The Session ID shown in ScenarioForge History for a saved rehearsal run (a UUID). Copy it exactly as the user wrote it; do not shorten or guess it.
+    - key: explain-readiness
+      name: Explain readiness
+      function: fn-explain-readiness
+      actionVerb: GET
+      description: Read-only. Returns the readiness gate verdict (READY, NEEDS REVIEW, BLOCKED or UNKNOWN) the engine computed for one Jira change, with reasons, evidence ids and uncertainty. Says not available when the gate cannot be read.
+      inputs:
+        issueKey:
+          title: Change issue key
+          type: string
+          required: false
+          description: Jira issue key of the change, such as MC-62. Leave empty to use the issue in context.
+    - key: investigate-gaps
+      name: Investigate gaps
+      function: fn-investigate-gaps
+      actionVerb: GET
+      description: Read-only. Returns runbook drift findings and analysis findings for one Jira change, with evidence ids. Each part says not available when it cannot be read.
+      inputs:
+        issueKey:
+          title: Change issue key
+          type: string
+          required: false
+          description: Jira issue key of the change, such as MC-62. Leave empty to use the issue in context.
+    - key: compare-rehearsals
+      name: Compare rehearsals
+      function: fn-compare-rehearsals
+      actionVerb: GET
+      description: Read-only. Compares two saved rehearsals by their Session IDs from ScenarioForge History and returns what changed between them, with evidence ids.
+      inputs:
+        leftRunId:
+          title: First Session ID
+          type: string
+          required: true
+          description: Session ID of the earlier saved rehearsal, from ScenarioForge History. Copy it exactly.
+        rightRunId:
+          title: Second Session ID
+          type: string
+          required: true
+          description: Session ID of the later saved rehearsal, from ScenarioForge History. Copy it exactly.
+    - key: get-evidence-passport
+      name: Get evidence passport
+      function: fn-evidence-passport
+      actionVerb: GET
+      description: Read-only. Returns one evidence passport by id, or lists passports for a Jira change. A verify status appears only when integrity was recomputed.
+      inputs:
+        passportId:
+          title: Passport id
+          type: string
+          required: false
+          description: Evidence passport id from ScenarioForge. Give this or issueKey.
+        issueKey:
+          title: Change issue key
+          type: string
+          required: false
+          description: Jira issue key such as MC-62, to list its evidence passports. Used when passportId is empty.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: fn-find-recovery-risks
+      handler: index.findRecoveryRisks
+    - key: fn-service-readiness
+      handler: index.getServiceReadiness
+    - key: fn-prepare-rehearsal
+      handler: index.prepareRehearsal
+    - key: fn-explain-outcome
+      handler: index.explainOutcome
+    - key: fn-explain-readiness
+      handler: index.explainReadiness
+    - key: fn-investigate-gaps
+      handler: index.investigateGaps
+    - key: fn-compare-rehearsals
+      handler: index.compareRehearsals
+    - key: fn-evidence-passport
+      handler: index.getEvidencePassport
+resources:
+  - key: main
+    path: static/app/build
+    tunnel:
+      port: 3000
+  # Agent prompts (rovo:agent prompt: resource:agent-prompts;<file>).
+  - key: agent-prompts
+    path: agents/prompts
+permissions:
+  scopes:
+    # Search issues and read issue fields (summary, status, type, updated).
+    - read:jira-work
+    # Read the calling user's own profile for the connection status check.
+    - read:jira-user
+    # CQL search for recovery pages: GET /wiki/rest/api/search (classic scope
+    # listed as current for this operation). Returns titles and links only.
+    - search:confluence
+    # Read one recovery page body: GET /wiki/api/v2/pages/{id}. v2 lists only
+    # this granular scope; no classic scope covers the v2 page endpoint.
+    - read:page:confluence
+    # Custom Entity Store (@forge/kvs, src/ai/forgeStorage.ts): AI usage
+    # governance ledger, settings, response cache, rehearsal history and
+    # (flag-gated) crisis rooms. Required by @forge/kvs (D17). Every factory
+    # is null unless SF_STORAGE=enabled.
+    - storage:app
+  content:
+    styles:
+      # Atlaskit components inject runtime style tags.
+      - unsafe-inline
+app:
+  storage:
+    # =========================================================================
+    # PROPOSED ENTITIES -- PERMANENT ONCE DEPLOYED TO ANY ENVIRONMENT.
+    # Entity names and attribute names/types cannot be renamed or removed after
+    # a deploy. Owner approval is required before this manifest is deployed
+    # anywhere (docs/proposals/M10_RELEASE_REVIEW.md §Entities). All three share
+    # one shape: one record per key, `version` backs conditional writes,
+    # `payload` is JSON text. No custom indexes: every lookup is by key.
+    # =========================================================================
+    entities:
+      # AI governance ledger, settings, response cache (keys ai-governance:*,
+      # ai-cache:*). Already deployed on rovo-test (M6 Phase 1).
+      - name: ai-governance
+        attributes:
+          version:
+            type: integer
+          payload:
+            type: string
+      # Rehearsal history (keys sfh1:*). Already deployed on rovo-test.
+      - name: rehearsal-history
+        attributes:
+          version:
+            type: integer
+          payload:
+            type: string
+      # Crisis Room event logs (keys sfc1:*). Written only when SF_STORAGE and
+      # SF_CRISIS are both `enabled`. Never deployed anywhere yet.
+      - name: crisis-room
+        attributes:
+          version:
+            type: integer
+          payload:
+            type: string
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  compatibility:
+    jira:
+      required: true
+    # Recovery runbooks are read from Confluence on the same site when it is
+    # connected; the app still installs and works without it.
+    confluence:
+      required: false
